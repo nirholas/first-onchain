@@ -1,6 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Bot, Braces, Coins, Fingerprint } from "lucide-react";
 import { Orb } from "@/components/orb";
+import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  url: siteUrl(),
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any (web browser)",
+  license: "https://www.apache.org/licenses/LICENSE-2.0",
+  codeRepository: "https://github.com/nirholas/first-onchain"
+};
 
 const features = [
   { icon: Braces, tag: "Memo protocol", title: "Inscribe anything", body: "Text, JSON, SVG, and small media written directly into signed Solana transactions." },
@@ -11,6 +27,7 @@ const features = [
 
 export default function Home() {
   return <main>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
     <section className="hero"><div className="shell hero-grid">
       <div><span className="eyebrow"><i /> The onchain creation studio</span><h1>Be the<br />first.</h1><p>Inscribe ideas. Launch coins. Publish agents. Create permanent artifacts on Solana—with no CLI, no custody, and no mystery.</p>
         <div className="hero-actions"><Link href="/studio" className="button">Create onchain <ArrowRight size={16} /></Link><Link href="/docs" className="button secondary">Read the protocol</Link></div>

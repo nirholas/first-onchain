@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Documentation" };
+export const metadata: Metadata = { title: "Documentation", description: "Reference for the first/1 inscription protocol, artifact types, Token-2022 launches, agent manifests, security model and deployment of First.", alternates: { canonical: "/docs" } };
 const code = `{
   "protocol": "first/1",
   "id": "01997ef0-…",

@@ -3,13 +3,17 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
+
+const TITLE = "First: onchain creation studio for Solana";
 
 export const metadata: Metadata = {
-  title: { default: "First — Put anything on Solana", template: "%s · First" },
-  description: "Inscribe media, publish agents, generate vanity addresses, and launch tokens on Solana from one production-ready studio.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://first-onchain.ninabrekkerese.workers.dev"),
-  openGraph: { title: "First — Put anything on Solana", description: "Make your first onchain thing real.", type: "website" },
-  twitter: { card: "summary_large_image", title: "First — Put anything on Solana", description: "Make your first onchain thing real." }
+  title: { default: TITLE, template: "%s · First" },
+  description: SITE_DESCRIPTION,
+  metadataBase: new URL(siteUrl()),
+  applicationName: SITE_NAME,
+  openGraph: { title: TITLE, description: SITE_DESCRIPTION, type: "website", siteName: SITE_NAME, url: "/" },
+  twitter: { card: "summary", title: TITLE, description: SITE_DESCRIPTION }
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

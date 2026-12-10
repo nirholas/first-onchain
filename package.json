@@ -2,6 +2,17 @@
   "name": "first-onchain",
   "version": "1.0.1",
   "description": "An onchain creation studio for Solana inscriptions, agent manifests, vanity keypairs, and Token-2022 launches.",
+  "keywords": [
+    "solana",
+    "onchain-inscriptions",
+    "spl-memo",
+    "token-2022",
+    "vanity-address",
+    "agent-manifest",
+    "wallet-standard",
+    "nextjs",
+    "non-custodial"
+  ],
   "license": "Apache-2.0",
   "repository": {
     "type": "git",

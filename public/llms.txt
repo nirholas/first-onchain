@@ -1,0 +1,16 @@
+# First
+
+> First is an open-source Solana studio (Next.js, TypeScript, Apache-2.0). It inscribes text, JSON, SVG and small images as signer-attributed SPL Memo transactions using the first/1 envelope, publishes agent manifests, generates vanity keypairs locally in the browser, and launches Token-2022 coins with native metadata. It is non-custodial and defaults to devnet.
+
+## Documentation
+
+- [Inscription protocol (first/1)](https://github.com/nirholas/first-onchain/blob/main/docs/PROTOCOL.md): envelope fields, chunking, authorship and reassembly rules
+- [Architecture and trust boundaries](https://github.com/nirholas/first-onchain/blob/main/docs/ARCHITECTURE.md)
+- [HTTP API](https://github.com/nirholas/first-onchain/blob/main/docs/API.md): health and wallet sign-in endpoints
+- [Deployment](https://github.com/nirholas/first-onchain/blob/main/docs/DEPLOYMENT.md): Cloudflare Workers and Google Cloud Run
+- [README](https://github.com/nirholas/first-onchain/blob/main/README.md): install, environment and limitations
+
+## Source
+
+- [Repository](https://github.com/nirholas/first-onchain)
+- [Issues](https://github.com/nirholas/first-onchain/issues)

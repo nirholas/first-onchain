@@ -1,13 +1,13 @@
 # First
 
-The onchain creation studio for Solana. First lets anyone inscribe text, JSON, SVG and small media; publish a portable agent manifest; generate a vanity keypair locally; and launch a Token-2022 coin with native metadata.
-
-![Next.js](https://img.shields.io/badge/Next.js-16-black) ![Solana](https://img.shields.io/badge/Solana-Token--2022-111) ![License](https://img.shields.io/badge/license-Apache--2.0-cbff62)
+First is an open-source, non-custodial Solana studio that inscribes text, JSON, SVG and small images into signed transactions, publishes agent manifests, generates vanity keypairs in your browser, and launches Token-2022 coins with native metadata. It is a Next.js and TypeScript app, licensed Apache-2.0, and it defaults to devnet so a fresh clone is safe to explore.
 
 ## Live
 
-- [Cloudflare Workers](https://first-onchain.ninabrekkerese.workers.dev) — global edge deployment
-- [Google Cloud Run](https://first-onchain-93741856042.us-central1.run.app) — containerized production deployment
+Two deployments of the same code serve the studio:
+
+- [Google Cloud Run](https://first-onchain-93741856042.us-central1.run.app): containerized deployment
+- [Cloudflare Workers](https://first-onchain.ninabrekkerese.workers.dev): edge deployment
 
 ## Why
 
@@ -84,6 +84,40 @@ The repository includes immutable Docker and Cloud Build paths; public Solana se
 - Agent manifests are discovery documents, not deployed executable Solana programs.
 - Memo inscriptions are permanent transaction history but are not a high-volume file storage system.
 - Vanity generation is intentionally browser-only; long patterns become exponentially expensive.
+
+## FAQ
+
+### What is First?
+
+A web studio for creating permanent Solana artifacts. You connect a Wallet Standard wallet, preview the exact bytes of an inscription, agent manifest or token launch, and approve each transaction in your wallet. The server never receives a private key and never signs for a user.
+
+### How does an inscription work?
+
+The text, JSON, image or agent manifest is wrapped in a `first/1` JSON envelope and written as the instruction data of an SPL Memo transaction, with your wallet as a read-only signer so authorship is verifiable. Content over 3,600 bytes is split into parts inside Solana's 4,096-byte transaction-v1 limit and reassembled by `id`. The specification is [docs/PROTOCOL.md](docs/PROTOCOL.md).
+
+### How large can an inscription be?
+
+Each memo instruction is capped at 3,600 bytes of serialized data. Larger content is chunked across several transactions. Images are optimized in the browser (PNG, JPEG, WebP or SVG in, with an exact payload preview), but memo inscriptions are not meant for high-volume file storage.
+
+### Is it safe? Does it hold my keys?
+
+It is non-custodial. Vanity keypairs are generated in an isolated Web Worker and never leave the browser; a JSON download is explicit. Sign-in uses a nonce and an Ed25519 wallet signature, and the session endpoints prove wallet control only. No independent audit is documented in this repository, so use a disposable devnet wallet while testing. See [SECURITY.md](SECURITY.md).
+
+### Does launching a token create liquidity or value?
+
+No. It creates a Token-2022 mint with a Metadata Pointer and native Token Metadata, and optionally revokes mint authority after the initial issuance for a fixed supply. It does not create a market.
+
+### How do I switch from devnet to mainnet?
+
+Set `NEXT_PUBLIC_SOLANA_NETWORK=mainnet-beta` and a dedicated `NEXT_PUBLIC_SOLANA_RPC_URL` before building, because `NEXT_PUBLIC_*` values are compiled into the bundle. Also set `SESSION_SECRET` (32 or more characters) and `NEXT_PUBLIC_APP_URL`. The [production checklist](#production-checklist) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) cover the rest.
+
+### How do I run it locally and run the tests?
+
+`cp .env.example .env.local`, `npm ci`, `npm run dev`, then open `http://localhost:3000`. `npm run check` runs lint, typecheck and the vitest suite, and `npm run ci` adds the production build and dependency audit. Node 22.20 or later (or 24.5 or later) is required.
+
+### Are agent manifests deployed programs?
+
+No. A `first/agent/1` manifest is a discovery document: a name, version, HTTPS endpoint, description and capabilities, stored permanently in transaction history. It is not an executable Solana program.
 
 ## Contributing
 

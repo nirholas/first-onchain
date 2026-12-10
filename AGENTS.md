@@ -4,30 +4,21 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 ## What this repository is
 
-A transaction-v1 creation studio for atomic Solana launches, onchain media, agents, and vanity wallets.
+First: a Next.js 16 and TypeScript studio for Solana. It inscribes text, JSON, SVG and small images as SPL Memo transactions in the `first/1` envelope, publishes `first/agent/1` manifests, generates vanity keypairs in a browser Web Worker, and launches Token-2022 coins. Non-custodial: the server never sees a private key. Devnet by default.
 
-- Homepage: https://first-onchain-93741856042.us-central1.run.app
+- Live: https://first-onchain-93741856042.us-central1.run.app (Cloud Run) and https://first-onchain.ninabrekkerese.workers.dev (Cloudflare Workers)
 - Source: https://github.com/nirholas/first-onchain
-- Primary language: TypeScript
 - License: Apache License 2.0 (see the LICENSE file)
 
 ## Repository layout
 
-- `app/`
-- `components/`
-- `docs/`
-- `lib/`
-- `public/`
-- `tests/`
-- `README.md`
-- `LICENSE`
-- `CONTRIBUTING.md`
-- `SECURITY.md`
-- `CHANGELOG.md`
-- `package.json`
-- `Dockerfile`
-
-Tests live in `tests/`. Add or update a test next to the code you change.
+- `app/`: App Router pages (`/`, `/studio`, `/explore`, `/docs`), `robots.ts`, `sitemap.ts` and the API routes under `app/api` (`health`, `auth/nonce`, `auth/verify`, `auth/session`)
+- `components/`: UI, including `studio.tsx` (all creation flows) and `orb.tsx` (Three.js hero)
+- `lib/`: protocol and validation code (`inscribe.ts`, `validation.ts`, `image-artifact.ts`, `auth.ts`, `rate-limit.ts`, `site.ts`)
+- `public/`: `vanity-worker.js` and the site's `llms.txt`
+- `tests/`: vitest suites, one per `lib/` module
+- `docs/`: `PROTOCOL.md`, `ARCHITECTURE.md`, `API.md`, `DEPLOYMENT.md`, `OPERATIONS.md`
+- `Dockerfile`, `cloudbuild.yaml`, `wrangler.jsonc`, `open-next.config.ts`: Cloud Run and Cloudflare deployment
 
 ## Setup
 
@@ -61,6 +52,14 @@ Run the test and lint commands above before you consider a change finished. If a
 - Keep `README.md` accurate: if a change alters behaviour, commands or configuration, update the docs in the same commit.
 - Do not leave TODO comments, stub functions, placeholder data or commented-out code behind. Finish what you start or leave it out.
 - Small, focused commits with a subject line that describes the change, not the act of committing.
+
+## Rules specific to this repository
+
+- Protocol changes must stay backward-compatible or introduce a new protocol identifier. Existing `first/1` envelopes are immutable (`docs/PROTOCOL.md`).
+- A memo instruction is capped at 3,600 bytes (`MAX_MEMO_BYTES` in `lib/constants.ts`) inside the 4,096-byte transaction-v1 limit.
+- `NEXT_PUBLIC_*` values are compiled into the bundle at build time. `SESSION_SECRET` is runtime-only and must be 32 or more characters in production.
+- Never log or persist key material. Vanity generation stays in the browser Web Worker.
+- `npm run ci` is the release gate: lint, typecheck, tests, build and the production dependency audit.
 
 ## Where to raise things
 
